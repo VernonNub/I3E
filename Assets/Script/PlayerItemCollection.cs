@@ -31,11 +31,16 @@ public class PlayerItemCollection : MonoBehaviour
 
     void OnInteraction()
     {
-        if(itemToCollect != null)
+        if(itemToCollect != null && itemToCollect.name != "Door")
         {
             Debug.Log("Collected");
             points += itemToCollect.transform.Find("Item").GetComponent<ItemManager>().points;
-            GameObject.Destroy(itemToCollect);
+            itemToCollect.GetComponent<ItemTrigger>().PlayCollectAudio();
+            GameObject.Destroy(itemToCollect.transform.Find("Item").gameObject);
+        }
+        else if (itemToCollect != null && itemToCollect.name == "Door")
+        {
+            itemToCollect.GetComponent<DoorAnimator>().AnimateDoor();
         }
     }
 
